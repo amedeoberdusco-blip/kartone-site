@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KARTONE</title>
+<meta name="description" content="KARTONE — a securitization vehicle." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17140F; --bone:#F3EEE4; --kraft:#C49A5E; --kraft-deep:#9A7338;
+    --slate:#6A6253; --tape:#E9DEC6;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    min-height:100vh; background:var(--bone); color:var(--ink);
+    font-family:var(--mono); -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:40px 24px; gap:0;
+  }
+  .box{ width:120px; height:120px; margin-bottom:34px; }
+  @media(max-width:520px){ .box{ width:96px; height:96px; } }
+
+  .eyebrow{ font-size:.72rem; letter-spacing:.26em; text-transform:uppercase; color:var(--kraft-deep); margin-bottom:18px; }
+  h1{ font-family:var(--display); font-weight:800; font-size:clamp(3.2rem,15vw,7rem); letter-spacing:.02em; line-height:.9; }
+  .tag{ font-family:var(--display); font-weight:600; color:var(--slate); font-size:clamp(1rem,3.5vw,1.35rem); margin-top:20px; max-width:30ch; }
+
+  .rule{ width:46px; height:2px; background:var(--kraft); margin:32px 0; }
+
+  .meta{ display:flex; gap:clamp(20px,6vw,52px); flex-wrap:wrap; justify-content:center; }
+  .meta div{ display:flex; flex-direction:column; gap:6px; }
+  .meta dt{ font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; color:var(--slate); }
+  .meta dd{ font-family:var(--display); font-weight:600; font-size:1.15rem; }
+
+  footer{ margin-top:44px; font-size:.66rem; letter-spacing:.06em; color:var(--slate); max-width:60ch; line-height:1.7; }
+  a.mailto{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--kraft); }
+  :focus-visible{ outline:2px solid var(--kraft-deep); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+  <!-- LOGO: cardboard box -->
+  <svg class="box" viewBox="0 0 100 100" aria-label="KARTONE logo">
+    <!-- left face -->
+    <path d="M10 32 L50 50 L50 92 L10 74 Z" fill="#B98E50"/>
+    <!-- right face -->
+    <path d="M90 32 L50 50 L50 92 L90 74 Z" fill="#C9A165"/>
+    <!-- top-left flap -->
+    <path d="M10 32 L50 14 L50 50 Z" fill="#D8B57E"/>
+    <!-- top-right flap -->
+    <path d="M90 32 L50 14 L50 50 Z" fill="#E3C794"/>
+    <!-- tape -->
+    <path d="M50 14 L50 50 L50 92" stroke="var(--tape)" stroke-width="6" fill="none" opacity=".9"/>
+    <path d="M10 32 L50 50 L90 32" stroke="rgba(0,0,0,.10)" stroke-width="1.4" fill="none"/>
+  </svg>
+
+  <p class="eyebrow">Securitization Vehicle · 2026</p>
+  <h1>KARTONE</h1>
+  <p class="tag">A layered structure, built tranche by tranche.</p>
+
+  <div class="rule"></div>
+
+  <dl class="meta">
+    <div><dt>Issuance</dt><dd>€500m</dd></div>
+    <div><dt>Tranches</dt><dd>4</dd></div>
+    <div><dt>Senior rating</dt><dd>AAA(sf)</dd></div>
+    <div><dt>Asset class</dt><dd>Receivables</dd></div>
+  </dl>
+
+  <footer>
+    Illustrative information only — not an offer or solicitation to buy securities.
+  </footer>
+
+</body>
+</html>

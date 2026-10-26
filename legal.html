@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EEE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* KARTONE — same graphic language as the June one-pager */
+:root{
+  --ink:#17140F; --bone:#F3EEE4; --kraft:#C49A5E; --kraft-deep:#9A7338;
+  --slate:#6A6253; --tape:#E9DEC6; --line:#DDD3C1;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased;text-align:center;line-height:1.7}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--kraft-deep);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box{animation:none!important}}
+
+/* Top bar: just the small box and a few mono links */
+.top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:center;gap:2rem;padding:1.25rem 1rem;background:color-mix(in srgb,var(--bone) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);flex-wrap:wrap}
+.top a{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);text-decoration:none}
+.top a:hover{color:var(--ink)}
+
+/* Every section is a centred panel, like the original page */
+.panel{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 24px}
+.panel+.panel{border-top:1px solid var(--line)}
+.box{width:120px;height:120px;margin-bottom:34px;animation:drop 1s cubic-bezier(.2,.8,.2,1) both}
+.box.small{width:56px;height:56px;margin-bottom:28px;animation:none}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.box{width:96px;height:96px}}
+
+.eyebrow{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--kraft-deep);margin-bottom:18px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,15vw,9rem);line-height:.92;letter-spacing:-.01em;margin-bottom:28px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,4.8rem);line-height:.95;letter-spacing:-.01em;margin-bottom:28px}
+.tag{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--slate);max-width:22em;line-height:1.3}
+.text{font-size:.9rem;color:var(--slate);max-width:36em;margin-top:22px}
+.text+.text{margin-top:12px}
+.fine{font-size:.78rem;letter-spacing:.04em;color:var(--slate);max-width:34em;margin-top:48px}
+
+/* Key facts: a single quiet mono row */
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);max-width:46rem}
+.facts div{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.facts b{display:block;font-family:var(--display);font-size:1.1rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700}
+
+/* Tranches as stacked sheets of cardboard */
+.stack{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:44px;width:100%;max-width:520px}
+.sheet{width:var(--w);height:46px;border-radius:3px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 10px),var(--c)}
+.sheet b{font-family:var(--display);font-size:1rem;letter-spacing:0}
+
+/* Steps: a real sequence, kept inline and centred */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:56px;max-width:960px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font-size:.72rem;letter-spacing:.22em;color:var(--kraft-deep);margin-bottom:10px}
+.steps strong{display:block;font-family:var(--display);font-size:1.25rem;margin-bottom:6px}
+.steps span{font-size:.8rem;color:var(--slate);line-height:1.6}
+
+/* Compartments and documents: plain centred lists */
+.list{list-style:none;margin-top:44px;width:100%;max-width:560px;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;text-align:left;text-decoration:none}
+a.row:hover{background:var(--tape)}
+.row strong{font-family:var(--display);font-size:1.15rem;display:block}
+.row small{font-size:.72rem;color:var(--slate)}
+.row .r{text-align:right;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--kraft-deep);white-space:nowrap}
+.row .r b{display:block;font-family:var(--display);font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.row .r.off{color:var(--slate)}
+
+
+/* Contact */
+address{font-style:normal;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.3}
+.links{margin-top:28px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.links a{text-decoration:none;color:var(--slate)}
+.links a:hover{color:var(--ink)}
+
+footer{padding:40px 24px 48px;border-top:1px solid var(--line);font-size:.72rem;letter-spacing:.04em;color:var(--slate);line-height:1.9}
+footer a{color:var(--slate)}
+
+@media(max-width:760px){
+  .steps{grid-template-columns:1fr 1fr}
+  .top{gap:1rem}
+  .panel{min-height:auto;padding:6rem 24px}
+  .panel.hero{min-height:100vh;min-height:100svh}
+}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.top a:nth-child(n+4){display:none}}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Cpolygon points=%2760,12 106,35 60,58 14,35%27 fill=%27%23D4B37E%27/%3E%3Cpolygon points=%2714,35 60,58 60,108 14,85%27 fill=%27%23B08D5A%27/%3E%3Cpolygon points=%2760,58 106,35 106,85 60,108%27 fill=%27%23C49A5E%27/%3E%3Crect x=%2757%27 y=%2712%27 width=%276%27 height=%2796%27 fill=%27%23E8D7B4%27/%3E%3C/svg%3E">
+<title>KARTONE – Legal notice</title>
+</head>
+<body>
+<nav class="top" aria-label="Main"><a href="index.html">Back to KARTONE</a></nav>
+<main>
+  <section class="panel">
+    <svg class="box small" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,12 106,35 60,58 14,35" fill="#D4B37E"/><polygon points="14,35 60,58 60,108 14,85" fill="#B08D5A"/><polygon points="60,58 106,35 106,85 60,108" fill="#C49A5E"/><rect x="57" y="12" width="6" height="96" fill="#E8D7B4"/></svg>
+    <p class="eyebrow">Legal notice</p>
+    <h2>Legal &amp; privacy.</h2>
+    <p class="text">Publisher: Kartone Securitisation S.à r.l., société à responsabilité limitée, 2, Place de Strasbourg, L-2562 Luxembourg. RCS Luxembourg B311118.</p>
+    <p class="text">Hosting: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States (GitHub Pages).</p>
+    <p class="text">The information on this website is for general information only. It is not investment advice, nor an offer to sell or a solicitation to buy any securities. Securities issued by the company are intended exclusively for professional or qualified investors.</p>
+    <p class="text">Personal data is processed in accordance with Regulation (EU) 2016/679 (GDPR). This website uses no contact forms, analytics or advertising cookies. To exercise your rights, write to info@kartone.lu. You may also contact the CNPD.</p>
+    <p class="text">Fonts are loaded from Google Fonts, which may receive your IP address when the page loads.</p>
+  </section>
+</main>
+<footer>Kartone Securitisation S.à r.l. · <a href="index.html">kartone.lu</a></footer>
+</body>
+</html>

@@ -1,70 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>KARTONE</title>
-<meta name="description" content="KARTONE — a securitization vehicle." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EEE4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#17140F; --bone:#F3EEE4; --kraft:#C49A5E; --kraft-deep:#9A7338;
-    --slate:#6A6253; --tape:#E9DEC6;
-    --display:"Bricolage Grotesque",system-ui,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    min-height:100vh; background:var(--bone); color:var(--ink);
-    font-family:var(--mono); -webkit-font-smoothing:antialiased;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:40px 24px; gap:0;
-  }
-  .box{ width:120px; height:120px; margin-bottom:34px; }
-  @media(max-width:520px){ .box{ width:96px; height:96px; } }
+/* KARTONE — same graphic language as the June one-pager */
+:root{
+  --ink:#17140F; --bone:#F3EEE4; --kraft:#C49A5E; --kraft-deep:#9A7338;
+  --slate:#6A6253; --tape:#E9DEC6; --line:#DDD3C1;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased;text-align:center;line-height:1.7}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--kraft-deep);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box{animation:none!important}}
 
-  .eyebrow{ font-size:.72rem; letter-spacing:.26em; text-transform:uppercase; color:var(--kraft-deep); margin-bottom:18px; }
-  h1{ font-family:var(--display); font-weight:800; font-size:clamp(3.2rem,15vw,7rem); letter-spacing:.02em; line-height:.9; }
-  .tag{ font-family:var(--display); font-weight:600; color:var(--slate); font-size:clamp(1rem,3.5vw,1.35rem); margin-top:20px; max-width:30ch; }
+/* Top bar: just the small box and a few mono links */
+.top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:center;gap:2rem;padding:1.25rem 1rem;background:color-mix(in srgb,var(--bone) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);flex-wrap:wrap}
+.top a{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);text-decoration:none}
+.top a:hover{color:var(--ink)}
 
-  .rule{ width:46px; height:2px; background:var(--kraft); margin:32px 0; }
+/* Every section is a centred panel, like the original page */
+.panel{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 24px}
+.panel+.panel{border-top:1px solid var(--line)}
+.box{width:120px;height:120px;margin-bottom:34px;animation:drop 1s cubic-bezier(.2,.8,.2,1) both}
+.box.small{width:56px;height:56px;margin-bottom:28px;animation:none}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.box{width:96px;height:96px}}
 
-  .meta{ display:flex; gap:clamp(20px,6vw,52px); flex-wrap:wrap; justify-content:center; }
-  .meta div{ display:flex; flex-direction:column; gap:6px; }
-  .meta dt{ font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; color:var(--slate); }
-  .meta dd{ font-family:var(--display); font-weight:600; font-size:1.15rem; }
+.eyebrow{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--kraft-deep);margin-bottom:18px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,15vw,9rem);line-height:.92;letter-spacing:-.01em;margin-bottom:28px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,4.8rem);line-height:.95;letter-spacing:-.01em;margin-bottom:28px}
+.tag{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--slate);max-width:22em;line-height:1.3}
+.text{font-size:.9rem;color:var(--slate);max-width:36em;margin-top:22px}
+.text+.text{margin-top:12px}
+.fine{font-size:.78rem;letter-spacing:.04em;color:var(--slate);max-width:34em;margin-top:48px}
 
-  footer{ margin-top:44px; font-size:.66rem; letter-spacing:.06em; color:var(--slate); max-width:60ch; line-height:1.7; }
-  a.mailto{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--kraft); }
-  :focus-visible{ outline:2px solid var(--kraft-deep); outline-offset:3px; }
+/* Key facts: a single quiet mono row */
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);max-width:46rem}
+.facts div{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.facts b{display:block;font-family:var(--display);font-size:1.1rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700}
+
+/* Tranches as stacked sheets of cardboard */
+.stack{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:44px;width:100%;max-width:520px}
+.sheet{width:var(--w);height:46px;border-radius:3px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 10px),var(--c)}
+.sheet b{font-family:var(--display);font-size:1rem;letter-spacing:0}
+
+/* Steps: a real sequence, kept inline and centred */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:56px;max-width:960px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font-size:.72rem;letter-spacing:.22em;color:var(--kraft-deep);margin-bottom:10px}
+.steps strong{display:block;font-family:var(--display);font-size:1.25rem;margin-bottom:6px}
+.steps span{font-size:.8rem;color:var(--slate);line-height:1.6}
+
+/* Compartments and documents: plain centred lists */
+.list{list-style:none;margin-top:44px;width:100%;max-width:560px;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;text-align:left;text-decoration:none}
+a.row:hover{background:var(--tape)}
+.row strong{font-family:var(--display);font-size:1.15rem;display:block}
+.row small{font-size:.72rem;color:var(--slate)}
+.row .r{text-align:right;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--kraft-deep);white-space:nowrap}
+.row .r b{display:block;font-family:var(--display);font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.row .r.off{color:var(--slate)}
+
+
+/* Contact */
+address{font-style:normal;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.3}
+.links{margin-top:28px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.links a{text-decoration:none;color:var(--slate)}
+.links a:hover{color:var(--ink)}
+
+footer{padding:40px 24px 48px;border-top:1px solid var(--line);font-size:.72rem;letter-spacing:.04em;color:var(--slate);line-height:1.9}
+footer a{color:var(--slate)}
+
+@media(max-width:760px){
+  .steps{grid-template-columns:1fr 1fr}
+  .top{gap:1rem}
+  .panel{min-height:auto;padding:6rem 24px}
+  .panel.hero{min-height:100vh;min-height:100svh}
+}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.top a:nth-child(n+4){display:none}}
+
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Cpolygon points=%2760,12 106,35 60,58 14,35%27 fill=%27%23D4B37E%27/%3E%3Cpolygon points=%2714,35 60,58 60,108 14,85%27 fill=%27%23B08D5A%27/%3E%3Cpolygon points=%2760,58 106,35 106,85 60,108%27 fill=%27%23C49A5E%27/%3E%3Crect x=%2757%27 y=%2712%27 width=%276%27 height=%2796%27 fill=%27%23E8D7B4%27/%3E%3C/svg%3E">
+<title>KARTONE</title>
+<meta name="description" content="KARTONE – Kartone Securitisation S.à r.l., a Luxembourg securitisation vehicle. 2, Place de Strasbourg, L-2562 Luxembourg.">
 </head>
 <body>
 
-  <!-- LOGO: cardboard box -->
-  <svg class="box" viewBox="0 0 100 100" aria-label="KARTONE logo">
-    <!-- left face -->
-    <path d="M10 32 L50 50 L50 92 L10 74 Z" fill="#B98E50"/>
-    <!-- right face -->
-    <path d="M90 32 L50 50 L50 92 L90 74 Z" fill="#C9A165"/>
-    <!-- top-left flap -->
-    <path d="M10 32 L50 14 L50 50 Z" fill="#D8B57E"/>
-    <!-- top-right flap -->
-    <path d="M90 32 L50 14 L50 50 Z" fill="#E3C794"/>
-    <!-- tape -->
-    <path d="M50 14 L50 50 L50 92" stroke="var(--tape)" stroke-width="6" fill="none" opacity=".9"/>
-    <path d="M10 32 L50 50 L90 32" stroke="rgba(0,0,0,.10)" stroke-width="1.4" fill="none"/>
-  </svg>
+<nav class="top" aria-label="Main">
+  <a href="#company">Company</a>
+  <a href="#structure">Structure</a>
+  <a href="#compartments">Transactions</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-  <p class="eyebrow">Securitization Vehicle · 2026</p>
-  <h1>KARTONE</h1>
-  <p class="tag">A layered structure, built tranche by tranche.</p>
+<main>
+  <section class="panel hero" id="top">
+    <svg class="box" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,12 106,35 60,58 14,35" fill="#D4B37E"/><polygon points="14,35 60,58 60,108 14,85" fill="#B08D5A"/><polygon points="60,58 106,35 106,85 60,108" fill="#C49A5E"/><rect x="57" y="12" width="6" height="96" fill="#E8D7B4"/></svg>
+    <p class="eyebrow">Securitisation vehicle · Luxembourg</p>
+    <h1>KARTONE</h1>
+    <p class="tag">A layered structure, built tranche by tranche.</p>
+    <p class="fine">Illustrative information only – not an offer or solicitation to buy securities.</p>
+  </section>
 
-  <footer>
-    Illustrative information only — not an offer or solicitation to buy securities.
-  </footer>
+  <section class="panel" id="company">
+    <svg class="box small" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,12 106,35 60,58 14,35" fill="#D4B37E"/><polygon points="14,35 60,58 60,108 14,85" fill="#B08D5A"/><polygon points="60,58 106,35 106,85 60,108" fill="#C49A5E"/><rect x="57" y="12" width="6" height="96" fill="#E8D7B4"/></svg>
+    <p class="eyebrow">The company</p>
+    <h2>One vehicle.<br>Many compartments.</h2>
+    <p class="tag">Kartone acquires portfolios of receivables and finances them by issuing notes to professional investors.</p>
+    <p class="text">Kartone Securitisation S.à r.l. is governed by the Luxembourg law of 22 March 2004 on securitisation. Each transaction sits in its own compartment, and the assets of a compartment are available only to the investors and creditors of that compartment.</p>
+    <div class="facts">
+      <div>Legal form<b>S.à r.l.</b></div>
+      <div>Governing law<b>Law of 22 March 2004</b></div>
+      <div>RCS Luxembourg<b>B311118</b></div>
+    </div>
+  </section>
 
+  <section class="panel" id="structure">
+    <svg class="box small" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,12 106,35 60,58 14,35" fill="#D4B37E"/><polygon points="14,35 60,58 60,108 14,85" fill="#B08D5A"/><polygon points="60,58 106,35 106,85 60,108" fill="#C49A5E"/><rect x="57" y="12" width="6" height="96" fill="#E8D7B4"/></svg>
+    <p class="eyebrow">Structure</p>
+    <h2>Built in layers.</h2>
+    <p class="tag">Like cardboard, a securitisation is made of layers.</p>
+    <p class="text">Senior notes are paid first. Junior notes absorb losses first. Each compartment has its own structure.</p>
+    <div class="stack" role="img" aria-label="Illustrative structure: Class A senior 75 percent, Class B mezzanine 15 percent, Class C junior 10 percent.">
+      <div class="sheet" style="--w:100%;--c:#E3CDA4"><span>Class A · Senior</span><b>75%</b></div>
+      <div class="sheet" style="--w:82%;--c:#D4B37E"><span>Class B · Mezzanine</span><b>15%</b></div>
+      <div class="sheet" style="--w:64%;--c:#C49A5E"><span>Class C · Junior</span><b>10%</b></div>
+    </div>
+    <ol class="steps">
+      <li><strong>Acquisition</strong><span>A compartment buys a portfolio of receivables from an originator.</span></li>
+      <li><strong>Issuance</strong><span>It funds the purchase by issuing notes in several classes.</span></li>
+      <li><strong>Servicing</strong><span>A servicer collects payments and reports on the portfolio.</span></li>
+      <li><strong>Distribution</strong><span>Collections are paid to noteholders, senior classes first.</span></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="compartments">
+    <svg class="box small" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,12 106,35 60,58 14,35" fill="#D4B37E"/><polygon points="14,35 60,58 60,108 14,85" fill="#B08D5A"/><polygon points="60,58 106,35 106,85 60,108" fill="#C49A5E"/><rect x="57" y="12" width="6" height="96" fill="#E8D7B4"/></svg>
+    <p class="eyebrow">Transactions</p>
+    <h2>Coming soon.</h2>
+    <p class="tag">The first compartments are being prepared.</p>
+    <p class="text">Each transaction will sit in its own compartment, legally segregated from the others. Details will be published here once the notes are issued.</p>
+    <ul class="list">
+      <li><div class="row"><div><strong>Compartment 1</strong><small>First transaction</small></div><div class="r">Upcoming</div></div></li>
+      <li><div class="row"><div><strong>Compartment 2</strong><small>In preparation</small></div><div class="r off">Upcoming</div></div></li>
+    </ul>
+  </section>
+
+
+  <section class="panel" id="contact">
+    <svg class="box" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,12 106,35 60,58 14,35" fill="#D4B37E"/><polygon points="14,35 60,58 60,108 14,85" fill="#B08D5A"/><polygon points="60,58 106,35 106,85 60,108" fill="#C49A5E"/><rect x="57" y="12" width="6" height="96" fill="#E8D7B4"/></svg>
+    <p class="eyebrow">Contact</p>
+    <h2>KARTONE</h2>
+    <address>2, Place de Strasbourg<br>L-2562 Luxembourg</address>
+    <div class="links">
+      <a href="mailto:info@kartone.lu">info@kartone.lu</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Kartone Securitisation S.à r.l. · RCS Luxembourg B311118<br>
+  Illustrative information only – not an offer or solicitation to buy securities.<br>
+  <a href="legal.html">Legal notice and privacy</a>
+</footer>
 </body>
 </html>
